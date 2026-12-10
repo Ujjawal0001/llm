@@ -19,3 +19,11 @@ LedgerMind uses a two-service TypeScript architecture (`backend/` and `frontend/
 - `src/middleware/error.middleware.ts`: Centralized error mapping for `AppError`, Zod validation errors, Mongoose validation/duplicate-key errors, and unexpected failures.
 - `src/models/`: `Organization`, `User`, and `RefreshToken` Mongoose models with strict validation and indexes.
 - `src/routes/v1/health.routes.ts`: `GET /api/v1/health` health-check endpoint.
+
+## Phase 2 Authentication & Multi-Tenant Security
+
+- `src/utils/authTokens.ts`: `bcryptjs` password hashing, short-lived JWT access token signing/verification, high-entropy refresh tokens (`SHA-256` hashed in DB), and `HttpOnly` cookie configuration (`SameSite=None; Secure` in production).
+- `src/middleware/auth.middleware.ts`: Bearer JWT verification populating `req.auth` (`userId`, `organizationId`, `role`).
+- `src/middleware/rbac.middleware.ts`: `requireRoles(...)` (`OWNER`, `ADMIN`, `MEMBER`) and `getTenantContext(req)` helper.
+- `src/services/auth.service.ts`: Atomic Mongoose-transactional organization + owner registration, login with generic `401` errors, refresh-token rotation with reuse detection (revoking the entire `familyId` on replay), logout revocation, and profile lookup.
+- `src/services/organization.service.ts`: Tenant-isolated organization settings and member management (`GET/PATCH /api/v1/organizations/current`, `GET/POST /api/v1/organizations/members`, `PATCH /api/v1/organizations/members/:memberId/role`), ignoring any client-supplied `organizationId`.

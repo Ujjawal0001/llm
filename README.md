@@ -33,6 +33,14 @@ ledgerMind/
    npm run dev
    ```
 
-## Health Endpoint
+## API Endpoints (Phase 1 & Phase 2)
 
-- `GET /api/v1/health` — Returns service status, uptime, and MongoDB Atlas connection state.
+- `GET /api/v1/health` — Service status, uptime, and MongoDB Atlas connection state.
+- `POST /api/v1/auth/register` — Register an organization and initial `OWNER` user (sets `HttpOnly` refresh cookie).
+- `POST /api/v1/auth/login` — Authenticate and receive JWT access token + `HttpOnly` refresh cookie.
+- `POST /api/v1/auth/refresh` — Rotate refresh token cookie with replay/reuse detection.
+- `POST /api/v1/auth/logout` — Revoke token family and clear refresh cookie.
+- `GET /api/v1/auth/me` — Authenticated user profile and organization.
+- `GET / PATCH /api/v1/organizations/current` — View/update current organization (`OWNER`/`ADMIN` for updates).
+- `GET / POST /api/v1/organizations/members` — List/create organization members (`OWNER`/`ADMIN`).
+- `PATCH /api/v1/organizations/members/:memberId/role` — Update member role (`OWNER` only).
