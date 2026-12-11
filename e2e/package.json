@@ -1,0 +1,16 @@
+{
+  "name": "ledgermind-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.1",
+    "dotenv": "^16.4.7",
+    "mongodb": "^6.13.0"
+  },
+  "dependencies": {
+    "ledgermind": "file:.."
+  }
+}

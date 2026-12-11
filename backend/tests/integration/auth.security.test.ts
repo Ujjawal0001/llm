@@ -4,6 +4,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { connectDatabase, disconnectDatabase } from '../../src/config/db.js';
 import { getEnv, resetEnvCache } from '../../src/config/env.js';
+import { ActivityLogModel } from '../../src/models/activityLog.model.js';
+import { NotificationModel } from '../../src/models/notification.model.js';
 import { OrganizationModel } from '../../src/models/organization.model.js';
 import { RefreshTokenModel } from '../../src/models/refreshToken.model.js';
 import { UserModel } from '../../src/models/user.model.js';
@@ -64,6 +66,8 @@ describe('Phase 2 — Authentication, Rotation, RBAC, and Multi-Tenant Security'
 
   afterAll(async () => {
     if (createdOrgIds.length > 0) {
+      await ActivityLogModel.deleteMany({ organizationId: { $in: createdOrgIds } });
+      await NotificationModel.deleteMany({ organizationId: { $in: createdOrgIds } });
       await RefreshTokenModel.deleteMany({ organizationId: { $in: createdOrgIds } });
       await UserModel.deleteMany({ organizationId: { $in: createdOrgIds } });
       await OrganizationModel.deleteMany({ _id: { $in: createdOrgIds } });

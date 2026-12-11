@@ -44,3 +44,15 @@ ledgerMind/
 - `GET / PATCH /api/v1/organizations/current` — View/update current organization (`OWNER`/`ADMIN` for updates).
 - `GET / POST /api/v1/organizations/members` — List/create organization members (`OWNER`/`ADMIN`).
 - `PATCH /api/v1/organizations/members/:memberId/role` — Update member role (`OWNER` only).
+- `GET /api/v1/dashboard/overview` — Live MongoDB Atlas KPIs, 6-month trend series, vendor overview, and recent activity.
+- `GET /api/v1/notifications`, `PATCH /api/v1/notifications/:notificationId/read`, `POST /api/v1/notifications/read-all` — In-app organization notifications.
+
+## Frontend Quick Start (Phase 3)
+
+1. Copy `frontend/.env.example` to `frontend/.env.local` and set `NEXT_PUBLIC_API_URL=http://localhost:5000`.
+2. Install dependencies and run the frontend:
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```

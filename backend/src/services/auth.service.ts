@@ -1,6 +1,8 @@
 import crypto from 'node:crypto';
 import mongoose from 'mongoose';
 import { getEnv } from '../config/env.js';
+import { ActivityLogModel } from '../models/activityLog.model.js';
+import { NotificationModel } from '../models/notification.model.js';
 import { OrganizationModel, type OrganizationDocument } from '../models/organization.model.js';
 import { RefreshTokenModel } from '../models/refreshToken.model.js';
 import { UserModel, type UserDocument, type UserRole } from '../models/user.model.js';
@@ -196,6 +198,34 @@ export async function registerOrganizationAndOwner(
         familyId,
         meta,
         session,
+      );
+
+      await ActivityLogModel.create(
+        [
+          {
+            organizationId: org._id,
+            actorUserId: user._id,
+            actorName: user.name,
+            action: 'ORGANIZATION_CREATED',
+            resourceType: 'Organization',
+            resourceId: org.id,
+            summary: `Created workspace ${org.name} (${org.currency})`,
+          },
+        ],
+        { session },
+      );
+
+      await NotificationModel.create(
+        [
+          {
+            organizationId: org._id,
+            title: 'Welcome to LedgerMind',
+            message: `${org.name} workspace is active. Configure organization settings or add team members to get started.`,
+            type: 'SUCCESS',
+            category: 'ONBOARDING',
+          },
+        ],
+        { session },
       );
 
       createdOrg = org;

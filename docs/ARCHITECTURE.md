@@ -27,3 +27,9 @@ LedgerMind uses a two-service TypeScript architecture (`backend/` and `frontend/
 - `src/middleware/rbac.middleware.ts`: `requireRoles(...)` (`OWNER`, `ADMIN`, `MEMBER`) and `getTenantContext(req)` helper.
 - `src/services/auth.service.ts`: Atomic Mongoose-transactional organization + owner registration, login with generic `401` errors, refresh-token rotation with reuse detection (revoking the entire `familyId` on replay), logout revocation, and profile lookup.
 - `src/services/organization.service.ts`: Tenant-isolated organization settings and member management (`GET/PATCH /api/v1/organizations/current`, `GET/POST /api/v1/organizations/members`, `PATCH /api/v1/organizations/members/:memberId/role`), ignoring any client-supplied `organizationId`.
+
+## Phase 3 SaaS Dashboard (`frontend/` + Backend Overview)
+
+- Backend `GET /api/v1/dashboard/overview`: Aggregates real organization-scoped KPIs (`totalInvoices`, `totalExpenses`, `pendingPayments`, `reconciliationIssues`), 6-month revenue/expense series, top vendor overview, and `ActivityLog` events directly from MongoDB Atlas.
+- Backend `GET /api/v1/notifications`, `PATCH /api/v1/notifications/:notificationId/read`, `POST /api/v1/notifications/read-all`: Organization-scoped in-app notifications.
+- Frontend (`frontend/`): Next.js App Router + TypeScript + Tailwind CSS dark-navy SaaS interface (`#050914` / `#091022` with `#3B82F6` blue accents), in-memory JWT access token + single-flight `HttpOnly` cookie refresh (`src/lib/apiClient.ts`), responsive sidebar & topbar (`DashboardShell`), Recharts trend visualization (`RevenueExpenseChart`), organization settings, member management, user profile, and logout.

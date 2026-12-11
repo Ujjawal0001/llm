@@ -1,3 +1,4 @@
+import { ActivityLogModel } from '../models/activityLog.model.js';
 import { OrganizationModel } from '../models/organization.model.js';
 import { UserModel } from '../models/user.model.js';
 import { AppError } from '../utils/appError.js';
@@ -50,6 +51,15 @@ export async function updateCurrentOrganization(
     throw AppError.notFound('Organization not found');
   }
 
+  await ActivityLogModel.create({
+    organizationId: org._id,
+    actorName: 'Organization Admin',
+    action: 'ORGANIZATION_UPDATED',
+    resourceType: 'Organization',
+    resourceId: org.id,
+    summary: `Updated organization settings for ${org.name}`,
+  });
+
   return toSafeOrganization(org);
 }
 
@@ -83,6 +93,15 @@ export async function createOrganizationMember(
     email: input.email,
     passwordHash,
     role: input.role,
+  });
+
+  await ActivityLogModel.create({
+    organizationId: member.organizationId,
+    actorName: 'Organization Admin',
+    action: 'MEMBER_ADDED',
+    resourceType: 'User',
+    resourceId: member.id,
+    summary: `Added ${member.name} (${member.role}) to workspace`,
   });
 
   return toSafeUser(member);
